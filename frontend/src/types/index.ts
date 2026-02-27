@@ -11,6 +11,12 @@ export interface Board {
   taskCount: number
 }
 
+export interface User {
+  id: string
+  name: string
+  email: string
+}
+
 export interface Task {
   id: string
   boardId: string
@@ -18,7 +24,7 @@ export interface Task {
   description?: string
   status: TaskStatus
   priority: TaskPriority
-  assigneeId?: string
+  assignee?: User
   dueDate?: string
   createdAt: string
   updatedAt: string

@@ -4,65 +4,75 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* ── Background: soft, airy sky-blue ── */
+    --background: 210 65% 88%;
+    --foreground: 220 55% 15%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* ── Cards: near-white with a whisper of blue — lifts off bg cleanly ── */
+    --card: 210 50% 97%;
+    --card-foreground: 220 55% 15%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    /* ── Popover: same crisp white-blue ── */
+    --popover: 210 50% 98%;
+    --popover-foreground: 220 55% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* ── Primary: deep indigo (dark analogous to blue — max contrast on light bg) ── */
+    --primary: 225 68% 35%;
+    --primary-foreground: 210 60% 97%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* ── Secondary: soft periwinkle-blue (light analogous) ── */
+    --secondary: 220 45% 82%;
+    --secondary-foreground: 225 55% 20%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* ── Muted: desaturated steel-blue ── */
+    --muted: 215 35% 84%;
+    --muted-foreground: 220 30% 38%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* ── Accent: warm blush/peach (complementary to blue — opposite on wheel) ── */
+    --accent: 18 75% 88%;
+    --accent-foreground: 18 60% 28%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* ── Destructive: vivid coral-red (clear danger, good contrast on light bg) ── */
+    --destructive: 4 80% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* ── Borders: soft blue-grey (subtle, not harsh) ── */
+    --border: 215 35% 76%;
+    --input: 210 50% 93%;
+    --ring: 225 68% 45%;
 
-    --radius: 0.5rem;
+    --radius: 0.6rem;
   }
 
+  /* Dark mode kept consistent with the light-blue aesthetic */
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 210 65% 88%;
+    --foreground: 220 55% 15%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 210 50% 97%;
+    --card-foreground: 220 55% 15%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 210 50% 98%;
+    --popover-foreground: 220 55% 15%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 225 68% 35%;
+    --primary-foreground: 210 60% 97%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 220 45% 82%;
+    --secondary-foreground: 225 55% 20%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 215 35% 84%;
+    --muted-foreground: 220 30% 38%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 18 75% 88%;
+    --accent-foreground: 18 60% 28%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 4 80% 55%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --border: 215 35% 76%;
+    --input: 210 50% 93%;
+    --ring: 225 68% 45%;
   }
 }
 
@@ -70,6 +80,7 @@
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
   }

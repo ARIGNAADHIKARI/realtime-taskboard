@@ -40,7 +40,9 @@ public class Task {
     @JoinColumn(name = "board_id", nullable = false)
     private Board board;
 
-    private UUID assigneeId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "assignee_id")
+    private User assignee;
 
     private LocalDate dueDate;
 

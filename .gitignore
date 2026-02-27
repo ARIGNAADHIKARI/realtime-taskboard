@@ -5,6 +5,8 @@ backend/bin/
 backend/*.iml
 backend/.idea/
 backend/out/
+backend/jdk17.zip
+backend/jdk-17*/
 
 # Frontend
 frontend/node_modules/

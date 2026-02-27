@@ -1,5 +1,6 @@
 import { TaskCard } from './TaskCard'
-import type { Task, TaskStatus } from '@/types'
+import type { Task, TaskStatus, TaskPriority } from '@/types'
+import { Droppable } from '@hello-pangea/dnd'
 
 interface TaskColumnProps {
   title: string
@@ -7,13 +8,15 @@ interface TaskColumnProps {
   tasks: Task[]
   onMoveTask: (taskId: string, newStatus: TaskStatus) => void
   onDeleteTask: (taskId: string) => void
+  onUpdatePriority: (taskId: string, priority: TaskPriority) => void
+  onAssignTask: (taskId: string, userId: string) => void
   highlightedTaskId?: string | null
 }
 
 const columnColors = {
-  TODO: 'bg-slate-100 dark:bg-slate-800',
-  IN_PROGRESS: 'bg-blue-50 dark:bg-blue-950',
-  DONE: 'bg-green-50 dark:bg-green-950',
+  TODO: 'bg-indigo-50',
+  IN_PROGRESS: 'bg-amber-50',
+  DONE: 'bg-teal-50',
 }
 
 export function TaskColumn({
@@ -22,36 +25,47 @@ export function TaskColumn({
   tasks,
   onMoveTask,
   onDeleteTask,
+  onUpdatePriority,
+  onAssignTask,
   highlightedTaskId,
 }: TaskColumnProps) {
   const filteredTasks = tasks.filter((task) => task.status === status)
 
   return (
-    <div className={`flex flex-col rounded-lg p-4 ${columnColors[status]} min-h-[500px]`}>
+    <div className={`flex flex-col rounded-lg p-4 min-h-[500px] ${columnColors[status]}`}>
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-semibold text-lg">{title}</h3>
-        <span className="text-sm text-muted-foreground bg-white dark:bg-slate-900 px-2 py-1 rounded-full">
+        <h2 className="font-bold text-lg text-slate-700">{title}</h2>
+        <span className="bg-white/50 px-2 py-0.5 rounded text-sm font-medium text-slate-600">
           {filteredTasks.length}
         </span>
       </div>
 
-      <div className="flex-1 overflow-y-auto">
-        {filteredTasks.length === 0 ? (
-          <div className="text-center text-muted-foreground py-8">
-            No tasks
+      <Droppable droppableId={status}>
+        {(provided, snapshot) => (
+          <div
+            ref={provided.innerRef}
+            {...provided.droppableProps}
+            className={`flex-1 transition-colors rounded-md ${snapshot.isDraggingOver ? 'bg-white/30' : ''
+              }`}
+          >
+            <div className="min-h-[10px]">
+              {filteredTasks.map((task, index) => (
+                <TaskCard
+                  key={task.id}
+                  task={task}
+                  index={index}
+                  onMove={onMoveTask}
+                  onDelete={onDeleteTask}
+                  onUpdatePriority={onUpdatePriority}
+                  onAssignTask={onAssignTask}
+                  isHighlighted={task.id === highlightedTaskId}
+                />
+              ))}
+              {provided.placeholder}
+            </div>
           </div>
-        ) : (
-          filteredTasks.map((task) => (
-            <TaskCard
-              key={task.id}
-              task={task}
-              onMove={onMoveTask}
-              onDelete={onDeleteTask}
-              isHighlighted={task.id === highlightedTaskId}
-            />
-          ))
         )}
-      </div>
+      </Droppable>
     </div>
   )
 }

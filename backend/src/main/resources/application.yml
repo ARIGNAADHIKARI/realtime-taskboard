@@ -32,4 +32,6 @@ spring:
 logging:
   level:
     com.taskboard: DEBUG
+    org.springframework: DEBUG
+    org.springframework.web: DEBUG
     org.springframework.web.socket: DEBUG

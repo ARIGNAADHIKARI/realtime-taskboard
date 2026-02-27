@@ -52,25 +52,25 @@ describe('BoardList', () => {
   beforeEach(() => {
     vi.clearAllMocks()
 
-    ;(useBoards as ReturnType<typeof vi.fn>).mockReturnValue({
-      data: mockBoards,
-      isLoading: false,
-      error: null,
-    })
+      ; (useBoards as ReturnType<typeof vi.fn>).mockReturnValue({
+        data: mockBoards,
+        isLoading: false,
+        error: null,
+      })
 
-    ;(useCreateBoard as ReturnType<typeof vi.fn>).mockReturnValue({
-      mutateAsync: mockCreateBoardMutate,
-      isPending: false,
-    })
+      ; (useCreateBoard as ReturnType<typeof vi.fn>).mockReturnValue({
+        mutateAsync: mockCreateBoardMutate,
+        isPending: false,
+      })
 
-    ;(useDeleteBoard as ReturnType<typeof vi.fn>).mockReturnValue({
-      mutateAsync: mockDeleteBoardMutate,
-      isPending: false,
-    })
+      ; (useDeleteBoard as ReturnType<typeof vi.fn>).mockReturnValue({
+        mutateAsync: mockDeleteBoardMutate,
+        isPending: false,
+      })
   })
 
   it('should render loading state', () => {
-    ;(useBoards as ReturnType<typeof vi.fn>).mockReturnValue({
+    (useBoards as ReturnType<typeof vi.fn>).mockReturnValue({
       data: undefined,
       isLoading: true,
       error: null,
@@ -78,11 +78,11 @@ describe('BoardList', () => {
 
     render(<BoardList onSelectBoard={mockOnSelectBoard} />, { wrapper: createWrapper() })
 
-    expect(screen.getByRole('status', { hidden: true }) || document.querySelector('.animate-spin')).toBeTruthy()
+    expect(screen.queryByRole('status', { hidden: true }) || document.querySelector('.animate-spin')).toBeTruthy()
   })
 
   it('should render error state', () => {
-    ;(useBoards as ReturnType<typeof vi.fn>).mockReturnValue({
+    (useBoards as ReturnType<typeof vi.fn>).mockReturnValue({
       data: undefined,
       isLoading: false,
       error: new Error('Failed to fetch'),
@@ -94,7 +94,7 @@ describe('BoardList', () => {
   })
 
   it('should render empty state when no boards exist', () => {
-    ;(useBoards as ReturnType<typeof vi.fn>).mockReturnValue({
+    (useBoards as ReturnType<typeof vi.fn>).mockReturnValue({
       data: [],
       isLoading: false,
       error: null,
@@ -102,8 +102,8 @@ describe('BoardList', () => {
 
     render(<BoardList onSelectBoard={mockOnSelectBoard} />, { wrapper: createWrapper() })
 
-    expect(screen.getByText(/no boards yet/i)).toBeInTheDocument()
-    expect(screen.getByText(/create your first board/i)).toBeInTheDocument()
+    expect(screen.getByText('No boards yet. Create your first board to get started!')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /create your first board/i })).toBeInTheDocument()
   })
 
   it('should render list of boards', () => {
@@ -176,13 +176,13 @@ describe('BoardList', () => {
 
     // After mutation, the boards should include the new board
     // This tests the cache invalidation behavior
-    let boardsData = [...mockBoards]
+    const boardsData = [...mockBoards]
 
-    ;(useBoards as ReturnType<typeof vi.fn>).mockImplementation(() => ({
-      data: boardsData,
-      isLoading: false,
-      error: null,
-    }))
+      ; (useBoards as ReturnType<typeof vi.fn>).mockImplementation(() => ({
+        data: boardsData,
+        isLoading: false,
+        error: null,
+      }))
 
     const user = userEvent.setup()
     render(

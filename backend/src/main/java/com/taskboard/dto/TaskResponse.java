@@ -24,7 +24,7 @@ public class TaskResponse {
     private String description;
     private TaskStatus status;
     private TaskPriority priority;
-    private UUID assigneeId;
+    private UserResponse assignee;
     private LocalDate dueDate;
     private Instant createdAt;
     private Instant updatedAt;
@@ -32,12 +32,12 @@ public class TaskResponse {
     public static TaskResponse fromEntity(Task task) {
         return TaskResponse.builder()
                 .id(task.getId())
-                .boardId(task.getBoard().getId())
                 .title(task.getTitle())
                 .description(task.getDescription())
                 .status(task.getStatus())
                 .priority(task.getPriority())
-                .assigneeId(task.getAssigneeId())
+                .boardId(task.getBoard().getId())
+                .assignee(UserResponse.fromEntity(task.getAssignee()))
                 .dueDate(task.getDueDate())
                 .createdAt(task.getCreatedAt())
                 .updatedAt(task.getUpdatedAt())

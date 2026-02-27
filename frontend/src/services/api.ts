@@ -4,6 +4,7 @@ import type {
   CreateBoardRequest,
   CreateTaskRequest,
   MoveTaskRequest,
+  User,
 } from '@/types'
 
 const API_BASE_URL = '/api'
@@ -14,7 +15,6 @@ async function handleResponse<T>(response: Response): Promise<T> {
     throw new Error(error.message || `HTTP error! status: ${response.status}`)
   }
 
-  // Handle 204 No Content
   if (response.status === 204) {
     return undefined as T
   }
@@ -60,6 +60,14 @@ export const boardApi = {
   },
 }
 
+// User API
+export const userApi = {
+  getAll: async (): Promise<User[]> => {
+    const response = await fetch(`${API_BASE_URL}/users`)
+    return handleResponse<User[]>(response)
+  },
+}
+
 // Task API
 export const taskApi = {
   getByBoardId: async (boardId: string): Promise<Task[]> => {
@@ -95,6 +103,13 @@ export const taskApi = {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
+    })
+    return handleResponse<Task>(response)
+  },
+
+  assign: async (taskId: string, userId?: string): Promise<Task> => {
+    const response = await fetch(`${API_BASE_URL}/tasks/${taskId}/assign${userId ? `?userId=${userId}` : ''}`, {
+      method: 'PUT',
     })
     return handleResponse<Task>(response)
   },

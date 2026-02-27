@@ -27,7 +27,7 @@ class MockWebSocket {
     }, 0)
   }
 
-  send() {}
+  send() { }
 
   close() {
     this.readyState = MockWebSocket.CLOSED
@@ -36,6 +36,30 @@ class MockWebSocket {
 }
 
 vi.stubGlobal('WebSocket', MockWebSocket)
+
+// Mock @hello-pangea/dnd
+vi.mock('@hello-pangea/dnd', () => ({
+  DragDropContext: ({ children }: any) => children,
+  Droppable: ({ children }: any) =>
+    children(
+      {
+        draggableProps: {
+          style: {},
+        },
+        innerRef: vi.fn(),
+      },
+      {}
+    ),
+  Draggable: ({ children }: any) =>
+    children(
+      {
+        draggableProps: {},
+        dragHandleProps: {},
+        innerRef: vi.fn(),
+      },
+      {}
+    ),
+}))
 
 // Mock window.confirm
 vi.stubGlobal('confirm', vi.fn(() => true))

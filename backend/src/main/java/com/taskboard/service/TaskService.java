@@ -12,6 +12,8 @@ import com.taskboard.model.Task;
 import com.taskboard.model.TaskStatus;
 import com.taskboard.repository.BoardRepository;
 import com.taskboard.repository.TaskRepository;
+import com.taskboard.model.User;
+import com.taskboard.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationEventPublisher;
@@ -29,6 +31,7 @@ public class TaskService {
 
     private final TaskRepository taskRepository;
     private final BoardRepository boardRepository;
+    private final UserRepository userRepository;
     private final ApplicationEventPublisher eventPublisher;
 
     @Transactional(readOnly = true)
@@ -54,11 +57,16 @@ public class TaskService {
         Board board = boardRepository.findByIdAndDeletedFalse(boardId)
                 .orElseThrow(() -> new BoardNotFoundException(boardId));
 
+        User assignee = null;
+        if (request.getAssigneeId() != null) {
+            assignee = userRepository.findById(request.getAssigneeId()).orElse(null);
+        }
+
         Task task = Task.builder()
                 .title(request.getTitle())
                 .description(request.getDescription())
                 .priority(request.getPriority())
-                .assigneeId(request.getAssigneeId())
+                .assignee(assignee)
                 .dueDate(request.getDueDate())
                 .board(board)
                 .build();
@@ -82,7 +90,13 @@ public class TaskService {
         if (request.getPriority() != null) {
             task.setPriority(request.getPriority());
         }
-        task.setAssigneeId(request.getAssigneeId());
+        
+        if (request.getAssigneeId() != null) {
+            task.setAssignee(userRepository.findById(request.getAssigneeId()).orElse(null));
+        } else {
+            task.setAssignee(null);
+        }
+        
         task.setDueDate(request.getDueDate());
 
         Task updatedTask = taskRepository.save(task);
@@ -90,6 +104,26 @@ public class TaskService {
 
         eventPublisher.publishEvent(TaskEvent.updated(response));
         log.info("Updated task: {}", taskId);
+
+        return response;
+    }
+
+    @Transactional
+    public TaskResponse assignTask(UUID taskId, UUID userId) {
+        Task task = taskRepository.findById(taskId)
+                .orElseThrow(() -> new TaskNotFoundException(taskId));
+
+        User assignee = null;
+        if (userId != null) {
+            assignee = userRepository.findById(userId).orElse(null);
+        }
+
+        task.setAssignee(assignee);
+        Task savedTask = taskRepository.save(task);
+        TaskResponse response = TaskResponse.fromEntity(savedTask);
+
+        eventPublisher.publishEvent(TaskEvent.updated(response));
+        log.info("Assigned task {} to user {}", taskId, userId);
 
         return response;
     }
@@ -109,7 +143,7 @@ public class TaskService {
         // Invalid: TODO -> DONE directly
         //
         // This validation is missing - candidate needs to implement it
-        // validateStatusTransition(currentStatus, newStatus);
+        validateStatusTransition(currentStatus, newStatus);
 
         task.setStatus(newStatus);
         Task updatedTask = taskRepository.save(task);

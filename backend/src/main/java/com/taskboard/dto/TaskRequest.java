@@ -24,6 +24,7 @@ public class TaskRequest {
     @Size(max = 2000, message = "Description cannot exceed 2000 characters")
     private String description;
 
+    @jakarta.validation.constraints.NotNull(message = "Priority is required")
     private TaskPriority priority;
 
     private UUID assigneeId;

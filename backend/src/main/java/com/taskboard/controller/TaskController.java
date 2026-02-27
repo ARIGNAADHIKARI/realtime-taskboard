@@ -52,6 +52,13 @@ public class TaskController {
         return ResponseEntity.ok(taskService.moveTask(taskId, request));
     }
 
+    @PutMapping("/tasks/{taskId}/assign")
+    public ResponseEntity<TaskResponse> assignTask(
+            @PathVariable UUID taskId,
+            @RequestParam(required = false) UUID userId) {
+        return ResponseEntity.ok(taskService.assignTask(taskId, userId));
+    }
+
     @DeleteMapping("/tasks/{taskId}")
     public ResponseEntity<Void> deleteTask(@PathVariable UUID taskId) {
         taskService.deleteTask(taskId);

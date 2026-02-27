@@ -52,7 +52,6 @@ class WebSocketIntegrationTest {
         // Given
         when(session.getUri()).thenReturn(new URI("ws://localhost:8080/ws/taskboard?boardId=" + boardId));
         when(session.getId()).thenReturn("session-1");
-        when(session.isOpen()).thenReturn(true);
 
         // When
         handler.afterConnectionEstablished(session);
@@ -117,7 +116,6 @@ class WebSocketIntegrationTest {
 
         when(session2.getUri()).thenReturn(new URI("ws://localhost:8080/ws/taskboard?boardId=" + otherBoardId));
         when(session2.getId()).thenReturn("session-2");
-        when(session2.isOpen()).thenReturn(true);
 
         handler.afterConnectionEstablished(session1);
         handler.afterConnectionEstablished(session2);
@@ -150,7 +148,6 @@ class WebSocketIntegrationTest {
         // Given
         when(session.getUri()).thenReturn(new URI("ws://localhost:8080/ws/taskboard?boardId=" + boardId));
         when(session.getId()).thenReturn("session-1");
-        when(session.isOpen()).thenReturn(true);
         handler.afterConnectionEstablished(session);
 
         assertThat(handler.getActiveSessionCount(boardId)).isEqualTo(1);
